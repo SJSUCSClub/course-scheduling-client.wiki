@@ -131,6 +131,12 @@ The `types/` directory contains TypeScript type definitions used throughout the 
 - `database.ts`: Contains type definitions for the database schema. Each table should have a corresponding type definition. Any exports in `database.ts` should only be used in the `types/api/` types.
 - `general.ts`: A file for shared type definitions reused across the application, meant for general types not specific to any module.
 
+## Important Info
+
+Please read all of these pages upon joining the team.
+
+...
+
 # Additional Resources
 
 Here are some additional resources:
