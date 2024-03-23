@@ -1,6 +1,6 @@
 # Creating a Component
 
-Before creating a new component, it is important to understand the structure of the component. Make sure that the Figma file is up to date and that the component is well defined with all the necessary layouts, states, variants, and interactions.
+Before creating a new component, it's important to understand the structure of the component. Make sure that the Figma file is up to date and that the component is well defined with all the necessary layouts, states, variants, and interactions.
 
 ## How to Create a New Component
 
@@ -197,6 +197,12 @@ Before creating a new component, it is important to understand the structure of 
    );
    ```
 
+5. **Export the Component**: Export the component to make it available for use in other files. Make the component the default export. If you need to export multiple components, consider exporting them as named exports.
+
+   ```tsx
+   export default Button;
+   ```
+
 ## How to Use `getCustomizableComponents()`
 
 1. **Define Custom Props**: Define a custom props interface for the component.
@@ -281,3 +287,23 @@ Before creating a new component, it is important to understand the structure of 
 In general, you should not use `getCustomizableComponents()` unless you have a good reason to do so. You might consider using `getCustomizableComponents()` when you need access to the container props of a component (i.e., `className`, `style`, `onClick`, etc.), but you've also defined custom props for it.
 
 # Creating a New Page
+
+Again, before creating a new page, make sure that the Figma file is up to date and that the page is well defined.
+
+Refer to the Next.js documentation for more information on [creating new routes](https://nextjs.org/docs/app/building-your-application/routing).
+
+# Providing Session Data (TODO)
+
+For components that require session data, use the `SessionProvider` component to provide the session data to the component tree.
+
+```tsx
+'use client';
+
+import Session from '@/components/session-wrapper.tsx';
+
+const App: React.FC = () => (
+  <Session>
+    <div>App</div>
+  </Session>
+);
+```
