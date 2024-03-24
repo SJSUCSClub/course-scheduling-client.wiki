@@ -97,7 +97,7 @@ The project is structured as follows:
 The Next.JS application is located in the `app/` directory. This directory contains the following subdirectories:
 
 - `auth/`: Contains NextAuth.js authentication logic.
-- `mock-api/`: Contains mock API endpoints for development. Learn how to create a mock API on the [Mock API](#mock-api) page.
+- `mock-api/`: Contains mock API endpoints for development. Learn how to create a mock API on the [Tutorials](https://github.com/SJSUCSClub/course-scheduling-client/wiki/Tutorials#creating-a-new-mock-api-route) page.
 - `global.css`: Contains global CSS styles and color variables.
 
 ### `components/`
