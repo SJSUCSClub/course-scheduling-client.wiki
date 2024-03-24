@@ -121,6 +121,8 @@ Before creating a new component, it's important to understand the structure of t
    );
    ```
 
+   Note: For media queries, prefer to use the `max-lg:` and `lg:` prefixes only to ensure that the styles are applied consistently across the application.
+
    If you want to apply a custom class to the component, [try this](https://tailwindcss.com/docs/adding-custom-styles#using-arbitrary-values).
 
    If you need to apply a different alpha value to an already defined color, you can find the CSS variable for the color you need in `global.css` and use it like this.
@@ -291,6 +293,136 @@ In general, you should not use `getCustomizableComponents()` unless you have a g
 Again, before creating a new page, make sure that the Figma file is up to date and that the page is well defined.
 
 Refer to the Next.js documentation for more information on [creating new routes](https://nextjs.org/docs/app/building-your-application/routing).
+
+# Creating a New Mock API Route
+
+1. **Define your routes expected Response, Params, and/or Body in the `types/api` directory**: See [Types](#types) for more information.
+
+   ```ts
+   // types/api/test.ts
+   export interface TestRouteResponse extends PaginatedItems<string> {}
+   export interface TestRouteParams {
+     itemsPerPage: number;
+     page: number;
+   }
+   export interface TestRouteBody {
+     filters: string[];
+   }
+   ```
+
+2. **Create your new route in the `app/mock-api` directory**: The route should follow kebab-case naming.
+
+   Example: `app/mock-api/my-route/test.ts`
+
+3. **Define your route handler**: The route handler is the `response` named export. It can be a function that takes in parameters and returns a response, or the response itself.:
+
+   - ```ts
+     (body: Body) => any;
+     ```
+   - ```ts
+     (params: RequestParamsType<Params>) => any;
+     ```
+   - ```ts
+     (params: RequestParamsType<Params>, body: Body) => any;
+     ```
+   - ```ts
+     any;
+     ```
+
+   Examples:
+
+   ```ts
+   // app/mock-api/my-route/test.ts
+   import { FakeResponseFunctionType } from '@/utils/fake-fetch';
+   import getPaginatedItems from '@/utils/get-paginated-items';
+
+   const items = ['item1', 'item2', 'item3'];
+
+   export const response: FakeResponseFunctionType<
+     TestRouteParams,
+     TestRouteBody
+   > = ({ itemsPerPage, page }, { filters }): TestRouteResponse =>
+     getPaginatedItems<string>({
+       items: items.filter((item) => filters.includes(item)),
+       itemsPerPage,
+       page,
+     });
+   ```
+
+   ```ts
+   // app/mock-api/my-route/test.ts
+   import { FakeResponseFunctionType } from '@/utils/fake-fetch';
+   import getPaginatedItems from '@/utils/get-paginated-items';
+
+   const items = ['item1', 'item2', 'item3'];
+
+   export const response: FakeResponseFunctionType<TestRouteParams> = ({
+     itemsPerPage,
+     page,
+   }): TestRouteResponse =>
+     getPaginatedItems<string>({
+       items,
+       itemsPerPage,
+       page,
+     });
+   ```
+
+   ```ts
+   // app/mock-api/my-route/test.ts
+   import { FakeResponseFunctionType } from '@/utils/fake-fetch';
+   import getPaginatedItems from '@/utils/get-paginated-items';
+
+   const items = ['item1', 'item2', 'item3'];
+
+   export const response: FakeResponseFunctionType<undefined, TestRouteBody> = ({
+     filters,
+   }): TestRouteResponse =>
+     getPaginatedItems<string>({
+       items: items.filter((item) => filters.includes(item)),
+       2,
+       0,
+     });
+   ```
+
+   ```ts
+   // app/mock-api/my-route/test.ts
+   import getPaginatedItems from '@/utils/get-paginated-items';
+
+   const items = ['item1', 'item2', 'item3'];
+
+   export const response: TestRouteResponse =
+     getPaginatedItems<string>({
+       items,
+       2,
+       0,
+     });
+   ```
+
+4. **Use the route in your application**: Use the `fakeFetch` utility to fetch data from the mock API.
+
+   ```tsx
+   import {
+     TestRouteParams,
+     TestRouteResponse,
+   } from '@/types/api/my-route/test';
+   import fakeFetch from '@/utils/fake-fetch';
+
+   export default async function Page({ params }: { params: { id: string } }) {
+     const response = await fakeFetch<TestRouteResponse, TestRouteParams>({
+       endpoint: '/my-route/test',
+       params: { itemsPerPage: 4, page: 0 },
+       timeout: 2000,
+     });
+
+     return (
+       <>
+         {response.items.map((item) => (
+           <div key={item}>{item}</div>
+         ))}
+       </>
+     );
+   }
+   ```
 
 # Providing Session Data (TODO)
 
