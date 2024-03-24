@@ -296,6 +296,8 @@ Refer to the Next.js documentation for more information on [creating new routes]
 
 # Creating a New Mock API Route
 
+When building a new feature that relies on the backend API, you should have your expected API interface well defined. It's good to understand how your feature will utilize the data before before the backend team creates the endpoint. You can worry less about mangling around data post-development, and more about creating optimized interfaces.
+
 1. **Define your routes expected Response, Params, and/or Body in the `types/api` directory**: See [Types](https://github.com/SJSUCSClub/course-scheduling-client/wiki/Types) for more information.
 
    ```ts
