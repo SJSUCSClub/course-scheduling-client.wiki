@@ -21,9 +21,9 @@ The branch naming convention is as follows:
 * Workflow:
     1.  Claim the issue by assigning it to yourself.
     2.  Add the appropriate labels to the issue.
-    3.  Add the issue to the Course Scheduling Client project.
-    3.  Provide visuals or a detailed description of the feature/improvement.
-    4.  Link a branch to the issue.
+    3.  Add the issue to the `Course Scheduling Client` project.
+    4.  Provide visuals or a detailed description of the feature/improvement.
+    5.  Link a branch to the issue.
 
 ## Pull Requests (PRs):
 
@@ -33,6 +33,7 @@ The branch naming convention is as follows:
 * Workflow:
     1. Assign the PR to the appropriate reviewer.
     2. Add the appropriate labels to the PR.
+    3. Add the pull request to the `Course Scheduling Client` project.
     3. Provide a detailed description of the changes made.
     4. In the PR description, link to the related issue using keywords like `Resolves #<issue number>` or `WIP #<issue number>`.
     5. Ensure the PR passes all checks before merging.
