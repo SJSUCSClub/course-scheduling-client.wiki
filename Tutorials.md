@@ -426,6 +426,12 @@ When building a new feature that relies on the backend API, you should have your
    }
    ```
 
+# Fetching Data
+
+# Authorization
+
+# Posting Data
+
 # Providing Session Data (TODO)
 
 For components that require session data, use the `SessionProvider` component to provide the session data to the component tree.
