@@ -296,7 +296,7 @@ Refer to the Next.js documentation for more information on [creating new routes]
 
 # Creating a New Mock API Route
 
-1. **Define your routes expected Response, Params, and/or Body in the `types/api` directory**: See [Types](#types) for more information.
+1. **Define your routes expected Response, Params, and/or Body in the `types/api` directory**: See [Types](https://github.com/SJSUCSClub/course-scheduling-client/wiki/Types) for more information.
 
    ```ts
    // types/api/test.ts
